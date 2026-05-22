@@ -14,6 +14,7 @@ import {
   type NavigatorScreenParams,
 } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import React from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
@@ -203,6 +204,7 @@ function RestaurantStackNavigator() {
 
 function TabNavigator() {
   const { itemCount } = useCart();
+  const insets = useSafeAreaInsets();
 
   return (
     <Tab.Navigator
@@ -213,8 +215,8 @@ function TabNavigator() {
         tabBarStyle: {
           backgroundColor: "#FFFFFF",
           borderTopColor: "#F3F4F6",
-          height: 60,
-          paddingBottom: 6,
+          height: 60 + insets.bottom,
+          paddingBottom: Math.max(6, insets.bottom),
           paddingTop: 6,
         },
         tabBarIcon: ({ color, size }) => {
