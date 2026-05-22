@@ -12,7 +12,8 @@ export type AuthContextValue = {
   hasOnboarded: boolean;
   isLoading: boolean;
   userName: string;
-  signIn: (name?: string) => Promise<void>;
+  userPhone: string;
+  signIn: (name?: string, phone?: string) => Promise<void>;
   signOut: () => Promise<void>;
   finishOnboarding: () => Promise<void>;
 };
@@ -20,6 +21,7 @@ export type AuthContextValue = {
 const AUTH_KEY = "fooddeliveryapp:auth";
 const ONBOARDING_KEY = "fooddeliveryapp:onboarded";
 const USER_NAME_KEY = "fooddeliveryapp:username";
+const USER_PHONE_KEY = "fooddeliveryapp:userphone";
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
@@ -27,20 +29,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [hasOnboarded, setHasOnboarded] = useState(false);
   const [userName, setUserName] = useState("Guest");
+  const [userPhone, setUserPhone] = useState("");
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function restoreSession() {
-      const [storedAuth, storedOnboarding, storedName] = await Promise.all([
+      const [storedAuth, storedOnboarding, storedName, storedPhone] = await Promise.all([
         AsyncStorage.getItem(AUTH_KEY),
         AsyncStorage.getItem(ONBOARDING_KEY),
         AsyncStorage.getItem(USER_NAME_KEY),
+        AsyncStorage.getItem(USER_PHONE_KEY),
       ]);
 
       setIsAuthenticated(storedAuth === "true");
       setHasOnboarded(storedOnboarding === "true");
       if (storedName) {
         setUserName(storedName);
+      }
+      if (storedPhone) {
+        setUserPhone(storedPhone);
       }
       setIsLoading(false);
     }
@@ -54,25 +61,35 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       hasOnboarded,
       isLoading,
       userName,
-      async signIn(name) {
-        const resolvedName = name?.trim() || "Foodie";
-        await Promise.all([
-          AsyncStorage.setItem(AUTH_KEY, "true"),
-          AsyncStorage.setItem(USER_NAME_KEY, resolvedName),
-        ]);
-        setUserName(resolvedName);
-        setIsAuthenticated(true);
-      },
+      userPhone,
+      async signIn(name, phone) {
+          const resolvedName = name?.trim() || "Foodie";
+          const resolvedPhone = phone?.trim() || "";
+          await Promise.all([
+            AsyncStorage.setItem(AUTH_KEY, "true"),
+            AsyncStorage.setItem(USER_NAME_KEY, resolvedName),
+            AsyncStorage.setItem(USER_PHONE_KEY, resolvedPhone),
+          ]);
+          setUserName(resolvedName);
+          setUserPhone(resolvedPhone);
+          setIsAuthenticated(true);
+        },
       async signOut() {
-        await AsyncStorage.removeItem(AUTH_KEY);
+        await Promise.all([
+          AsyncStorage.removeItem(AUTH_KEY),
+          AsyncStorage.removeItem(USER_NAME_KEY),
+          AsyncStorage.removeItem(USER_PHONE_KEY),
+        ]);
         setIsAuthenticated(false);
+        setUserName("Guest");
+        setUserPhone("");
       },
       async finishOnboarding() {
         await AsyncStorage.setItem(ONBOARDING_KEY, "true");
         setHasOnboarded(true);
       },
     }),
-    [hasOnboarded, isAuthenticated, isLoading, userName],
+    [hasOnboarded, isAuthenticated, isLoading, userName, userPhone],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

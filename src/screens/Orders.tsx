@@ -1,16 +1,24 @@
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { FlatList, StyleSheet, Text, View, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { DrawerActions, useNavigation } from "@react-navigation/native";
+import { Ionicons } from '@expo/vector-icons';
 
 import { useCart } from "../context/CartContext";
 
-const ZOMATO_RED = "#E23744";
+import { ZOMATO_RED } from "../styles/colors";
 
 export default function OrdersScreen() {
   const { items, total } = useCart();
+  const navigation = useNavigation<any>();
 
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
-      <Text style={styles.title}>Orders</Text>
+      <View style={styles.headerRow}>
+        <Pressable style={styles.menuButton} onPress={() => navigation.dispatch(DrawerActions.openDrawer())}>
+          <Ionicons name="menu" size={20} color="#111827" />
+        </Pressable>
+        <Text style={styles.title}>Orders</Text>
+      </View>
       <Text style={styles.subtitle}>Items currently in your cart</Text>
 
       {items.length === 0 ? (
@@ -54,6 +62,23 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     color: "#111827",
     marginTop: 8,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 8,
+    marginBottom: 8,
+  },
+  menuButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    backgroundColor: '#F3F4F6',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
   },
   subtitle: {
     color: "#6B7280",

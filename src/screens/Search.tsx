@@ -1,13 +1,16 @@
 import { useState } from "react";
-import { FlatList, StyleSheet, Text, TextInput, View } from "react-native";
+import { FlatList, StyleSheet, Text, TextInput, View, Pressable } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { DrawerActions, useNavigation } from "@react-navigation/native";
+import { Ionicons } from "@expo/vector-icons";
 
 import { restaurants } from "../data/restaurants";
 
-const ZOMATO_RED = "#E23744";
+import { ZOMATO_RED } from "../styles/colors";
 
 export default function SearchScreen() {
   const [query, setQuery] = useState("");
+  const navigation = useNavigation<any>();
 
   const results = restaurants.filter((restaurant) => {
     const normalized = query.trim().toLowerCase();
@@ -22,7 +25,12 @@ export default function SearchScreen() {
 
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
-      <Text style={styles.title}>Search</Text>
+      <View style={styles.headerRow}>
+        <Pressable style={styles.menuButton} onPress={() => navigation.dispatch(DrawerActions.openDrawer())}>
+          <Ionicons name="menu" size={20} color="#111827" />
+        </Pressable>
+        <Text style={styles.title}>Search</Text>
+      </View>
       <TextInput
         style={styles.input}
         placeholder="Search restaurants or cuisines"
@@ -63,6 +71,22 @@ const styles = StyleSheet.create({
     color: "#111827",
     marginTop: 8,
     marginBottom: 16,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingTop: 8,
+    paddingBottom: 8,
+  },
+  menuButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    backgroundColor: '#F3F4F6',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
   },
   input: {
     backgroundColor: "#F9FAFB",

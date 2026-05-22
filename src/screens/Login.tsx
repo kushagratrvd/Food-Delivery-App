@@ -13,19 +13,19 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../context/AuthContext";
-
-const ZOMATO_RED = "#E23744";
+import { ZOMATO_RED } from "../styles/colors";
 
 export default function LoginScreen() {
   const { signIn, finishOnboarding } = useAuth();
   const [phone, setPhone] = useState("");
+  const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleLogin = async () => {
-    if (!phone.trim() || !password.trim()) {
-      setError("Please enter your phone number and password.");
+    if (!name.trim() || !phone.trim() || !password.trim()) {
+      setError("Please enter your name, phone number and password.");
       return;
     }
 
@@ -34,7 +34,7 @@ export default function LoginScreen() {
 
     try {
       await finishOnboarding();
-      await signIn(phone.trim());
+      await signIn(name.trim(), phone.trim());
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -60,6 +60,16 @@ export default function LoginScreen() {
           </View>
 
           <View style={styles.form}>
+            <Text style={styles.label}>Name</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="Enter your name"
+              placeholderTextColor="#9CA3AF"
+              value={name}
+              onChangeText={setName}
+              editable={!isSubmitting}
+            />
+
             <Text style={styles.label}>Phone number</Text>
             <TextInput
               style={styles.input}

@@ -1,5 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, DrawerActions } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import React from "react";
 import {
@@ -20,7 +20,7 @@ import {
 import { useCart } from "../context/CartContext";
 import type { RestaurantParamList } from "../navigator/navigator";
 
-const ZOMATO_RED = "#E23744";
+import { ZOMATO_RED } from "../styles/colors";
 
 type HomeNavigation = NativeStackNavigationProp<
   RestaurantParamList,
@@ -73,7 +73,14 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
       <View style={styles.header}>
-        <View>
+        <Pressable
+          style={styles.menuButton}
+          onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
+        >
+          <Ionicons name="menu" size={20} color="#111827" />
+        </Pressable>
+
+        <View style={styles.locationWrap}>
           <Text style={styles.greeting}>Deliver to</Text>
           <View style={styles.locationRow}>
             <Ionicons name="location-sharp" size={16} color={ZOMATO_RED} />
@@ -122,6 +129,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 8,
     paddingBottom: 16,
+  },
+  menuButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    backgroundColor: "#F3F4F6",
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 12,
+  },
+  locationWrap: {
+    flex: 1,
   },
   greeting: {
     color: "#6B7280",

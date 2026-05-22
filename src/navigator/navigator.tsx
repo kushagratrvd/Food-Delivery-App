@@ -31,7 +31,7 @@ import ProfileScreen from "../screens/Profile";
 import SearchScreen from "../screens/Search";
 import SettingsScreen from "../screens/Settings";
 
-const ZOMATO_RED = "#E23744";
+import { ZOMATO_RED } from "../styles/colors";
 const HEADER_BACK_LABEL = "Back";
 
 export type RestaurantStackParamList = {

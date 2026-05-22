@@ -11,8 +11,9 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useAuth } from "../context/AuthContext";
-
 const onboardingBackground = require("../../assets/images/Onboarding.png");
+
+import { ZOMATO_RED } from "../styles/colors";
 
 type AuthStackParamList = {
   Onboarding: undefined;
@@ -20,7 +21,6 @@ type AuthStackParamList = {
   Register: undefined;
 };
 
-const ZOMATO_RED = "#E23744";
 
 const OnBoardingScreen = () => {
   const navigation =

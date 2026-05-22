@@ -4,7 +4,6 @@ import { useState } from "react";
 
 export default function SettingsScreen() {
   const [notifications, setNotifications] = useState(true);
-  const [darkMode, setDarkMode] = useState(false);
 
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
@@ -15,10 +14,7 @@ export default function SettingsScreen() {
         <Switch value={notifications} onValueChange={setNotifications} />
       </View>
 
-      <View style={styles.row}>
-        <Text style={styles.label}>Dark mode (demo)</Text>
-        <Switch value={darkMode} onValueChange={setDarkMode} />
-      </View>
+      
     </SafeAreaView>
   );
 }

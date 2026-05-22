@@ -6,7 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useCart } from "../context/CartContext";
 import type { RestaurantStackParamList } from "../navigator/navigator";
 
-const ZOMATO_RED = "#E23744";
+import { ZOMATO_RED } from "../styles/colors";
 
 type CartNavigation = NativeStackNavigationProp<
   RestaurantStackParamList,
